@@ -1,0 +1,26 @@
+services:
+  php:
+    build:
+      context: ./docker/php
+    container_name: gof_patterns_php
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - patterns_network
+
+  nginx:
+    build:
+      context: ./docker/nginx
+    container_name: gof_patterns_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - php
+    networks:
+      - patterns_network
+
+networks:
+  patterns_network:
+    driver: bridge

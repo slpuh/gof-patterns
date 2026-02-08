@@ -1,0 +1,5 @@
+.idea/
+vendor/
+.env
+logs/
+.phpunit.result.cache

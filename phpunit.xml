@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         executionOrder="depends,defects"
+         failOnRisky="true"
+         failOnWarning="true"
+         beStrictAboutOutputDuringTests="true"
+>
+
+    <testsuites>
+        <testsuite name="Creational">
+            <directory>tests/Creational</directory>
+        </testsuite>
+
+        <testsuite name="Structural">
+            <directory>tests/Structural</directory>
+        </testsuite>
+
+        <testsuite name="Behavioral">
+            <directory>tests/Behavioral</directory>
+        </testsuite>
+
+        <testsuite name="All">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>
