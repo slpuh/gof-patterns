@@ -34,7 +34,7 @@ cli-help:
 	@$(CLI) help
 
 test:
-	docker exec gof_patterns_php vendor/bin/phpunit
+	docker exec gof_patterns_php vendor/bin/phpunit --testdox
 
 
 help:
