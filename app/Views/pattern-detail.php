@@ -28,13 +28,6 @@
         <h1><?= $patternInfo['name'] ?></h1>
         <span class="category-badge"><?= $patternInfo['category'] ?></span>
     </div>
-
-    <?php if ($patternInfo['description']): ?>
-        <div class="description">
-            <?= nl2br(htmlspecialchars($patternInfo['description'])) ?>
-        </div>
-    <?php endif; ?>
-
     <div class="actions">
         <button class="btn" onclick="runDemo()">▶️ Run Demo</button>
         <button class="btn" onclick="window.location.href='/'">← Back</button>
@@ -50,7 +43,7 @@
         output.textContent = 'Running demo...';
 
         try {
-            const response = await fetch('/patterns/<?= $patternInfo['category'] ?>/<?= $patternInfo['name'] ?>', {
+            const response = await fetch('/pattern/<?= $patternInfo['category'] ?>/<?= $patternInfo['name'] ?>', {
                 method: 'POST'
             });
             const data = await response.json();
