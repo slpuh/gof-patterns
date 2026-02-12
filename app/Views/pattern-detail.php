@@ -28,6 +28,7 @@
         <h1><?= $patternInfo['name'] ?></h1>
         <span class="category-badge"><?= $patternInfo['category'] ?></span>
     </div>
+
     <div class="actions">
         <button class="btn" onclick="runDemo()">▶️ Run Demo</button>
         <button class="btn" onclick="window.location.href='/'">← Back</button>
