@@ -1,5 +1,5 @@
 .idea/
 vendor/
 .env
-logs/
+logs/*
 .phpunit.result.cache
