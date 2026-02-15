@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Patterns\Structural\Bridge;
+
+interface LunchInterface
+{
+    public function createFirstCourse(): string;
+
+    public function createSecondDish(): string;
+
+    public function createFinalCourse(): string;
+}

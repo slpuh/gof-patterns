@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Patterns\Structural\Bridge;
+
+class JapaneseFood implements LunchInterface
+{
+
+    public function createFirstCourse(): string
+    {
+        // TODO: Implement createFirstCourse() method.
+    }
+
+    public function createSecondDish(): string
+    {
+        // TODO: Implement createSecondDish() method.
+    }
+
+    public function createFinalCourse(): string
+    {
+        // TODO: Implement createDessert() method.
+    }
+}
