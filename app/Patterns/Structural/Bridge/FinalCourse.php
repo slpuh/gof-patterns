@@ -11,11 +11,11 @@ class FinalCourse extends Dish
 
     public function cook(): string
     {
-        // TODO: Implement cook() method.
+        return 'Готуємо третю страву: ' . $this->lunch->createFinalCourse();
     }
 
     public function serve(): string
     {
-        // TODO: Implement serve() method.
+        return 'Подаємо ' . $this->lunch->createFinalCourse() . ' в десертному посуді';
     }
 }

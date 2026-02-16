@@ -6,7 +6,7 @@ interface LunchInterface
 {
     public function createFirstCourse(): string;
 
-    public function createSecondDish(): string;
+    public function createSecondCourse(): string;
 
     public function createFinalCourse(): string;
 }

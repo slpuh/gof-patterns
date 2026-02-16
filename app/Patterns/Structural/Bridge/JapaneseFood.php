@@ -7,16 +7,16 @@ class JapaneseFood implements LunchInterface
 
     public function createFirstCourse(): string
     {
-        // TODO: Implement createFirstCourse() method.
+        return 'Мисо суп';
     }
 
-    public function createSecondDish(): string
+    public function createSecondCourse(): string
     {
-        // TODO: Implement createSecondDish() method.
+        return 'Суши';
     }
 
     public function createFinalCourse(): string
     {
-        // TODO: Implement createDessert() method.
+        return 'Моти';
     }
 }

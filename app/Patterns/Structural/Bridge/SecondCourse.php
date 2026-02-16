@@ -2,7 +2,7 @@
 
 namespace App\Patterns\Structural\Bridge;
 
-class SecondDish extends Dish
+class SecondCourse extends Dish
 {
     public function __construct(LunchInterface $lunch)
     {
@@ -11,11 +11,11 @@ class SecondDish extends Dish
 
     public function cook(): string
     {
-        // TODO: Implement cook() method.
+        return 'Готуємо другу страву: ' . $this->lunch->createSecondCourse();
     }
 
     public function serve(): string
     {
-        // TODO: Implement serve() method.
+        return 'Подаємо ' . $this->lunch->createSecondCourse() . ' в пласкій тарілці';
     }
 }

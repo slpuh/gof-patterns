@@ -11,11 +11,11 @@ class FirstCourse extends Dish
 
     public function cook(): string
     {
-        // TODO: Implement cook() method.
+        return 'Варимо першу страву: ' . $this->lunch->createFirstCourse();
     }
 
     public function serve(): string
     {
-        // TODO: Implement serve() method.
+        return 'Подаємо ' . $this->lunch->createFirstCourse() . ' в глибокій тарілці';
     }
 }

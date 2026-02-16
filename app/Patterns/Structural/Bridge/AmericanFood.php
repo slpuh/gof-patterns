@@ -7,16 +7,16 @@ class AmericanFood implements LunchInterface
 
     public function createFirstCourse(): string
     {
-        // TODO: Implement createFirstCourse() method.
+        return 'Клем чаудер';
     }
 
-    public function createSecondDish(): string
+    public function createSecondCourse(): string
     {
-        // TODO: Implement createSecondDish() method.
+        return 'Стейк';
     }
 
     public function createFinalCourse(): string
     {
-        // TODO: Implement createDessert() method.
+        return 'Чизкейк';
     }
 }

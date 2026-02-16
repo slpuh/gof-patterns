@@ -7,16 +7,16 @@ class UkrainianFood implements LunchInterface
 
     public function createFirstCourse(): string
     {
-        // TODO: Implement createFirstCourse() method.
+        return 'Борщ';
     }
 
-    public function createSecondDish(): string
+    public function createSecondCourse(): string
     {
-        // TODO: Implement createSecondDish() method.
+        return 'Вареники';
     }
 
     public function createFinalCourse(): string
     {
-        // TODO: Implement createDessert() method.
+        return 'Сирники';
     }
 }
