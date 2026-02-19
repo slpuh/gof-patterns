@@ -9,13 +9,12 @@ use App\Patterns\Structural\Bridge\JapaneseFood;
 use App\Patterns\Structural\Bridge\LunchInterface;
 use App\Patterns\Structural\Bridge\SecondCourse;
 use App\Patterns\Structural\Bridge\UkrainianFood;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-class BridgeTest  extends TestCase
+class BridgeTest extends TestCase
 {
-    /**
-     * @dataProvider dishesProvider
-     */
+    #[DataProvider('dishesProvider')]
     public function testCookContainsDishName(string $dishClass, LunchInterface $food, string $expected): void
     {
         $dish = new $dishClass($food);

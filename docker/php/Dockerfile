@@ -20,7 +20,8 @@ RUN docker-php-ext-install \
     pcntl \
     bcmath \
     gd \
-    zip
+    zip \
+    soap
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
