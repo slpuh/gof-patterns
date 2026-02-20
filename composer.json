@@ -12,7 +12,8 @@
         "ext-json": "*",
         "ext-pdo": "*",
         "nikic/fast-route": "^1.3",
-        "monolog/monolog": "^3.10"
+        "monolog/monolog": "^3.10",
+      "ext-soap": "*"
     },
     "autoload": {
         "psr-4": {
