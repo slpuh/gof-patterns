@@ -2,15 +2,16 @@
 
 namespace App\Patterns\Structural\Facade;
 
+use App\Patterns\Structural\Proxy\SoapInterface;
 use InvalidArgumentException;
 use SoapFault;
 
 class CalculatorFacade
 {
     private const SOAP_URL = 'http://www.dneonline.com/calculator.asmx?WSDL';
-    private Soap $connection;
+    private SoapInterface $connection;
 
-    public function __construct(?Soap $connection = null)
+    public function __construct(?SoapInterface $connection = null)
     {
         $this->connection = $connection ?? new Soap(self::SOAP_URL);
     }
