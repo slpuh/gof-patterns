@@ -2,11 +2,12 @@
 
 namespace App\Patterns\Structural\Facade;
 
+use App\Patterns\Structural\Proxy\SoapInterface;
 use BadMethodCallException;
 use SoapClient;
 use SoapFault;
 
-class Soap
+class Soap implements SoapInterface
 {
     private SoapClient $client;
 
