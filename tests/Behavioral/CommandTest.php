@@ -4,54 +4,62 @@ namespace Tests\Behavioral;
 
 use App\Patterns\Behavioral\Command\AddCheeseCommand;
 use App\Patterns\Behavioral\Command\AddBaconCommand;
-use App\Patterns\Behavioral\Command\Pizza;
+use App\Patterns\Behavioral\Command\PizzaInterface;
 use App\Patterns\Behavioral\Command\PizzaMaker;
 use PHPUnit\Framework\TestCase;
 
 class CommandTest extends TestCase
 {
-    private Pizza $pizza;
-    private PizzaMaker $maker;
-
-    protected function setUp(): void
-    {
-        $this->pizza = new Pizza();
-        $this->maker = new PizzaMaker();
-    }
-
     public function testCommandAddsIngredient(): void
     {
-        $this->maker->addCommand(new AddCheeseCommand($this->pizza));
+        $pizza = $this->createMock(PizzaInterface::class);
+        $pizza->expects($this->once())->method('addIngredient')->with('Сир');
 
-        $this->assertContains('Сир', $this->pizza->getIngredients());
+        $command = new AddCheeseCommand($pizza);
+        $command->execute();
+    }
+
+    public function testCommandRemoveIngredient(): void
+    {
+        $pizza = $this->createMock(PizzaInterface::class);
+        $pizza->expects($this->once())->method('removeIngredient')->with('Сир');
+
+        $command = new AddCheeseCommand($pizza);
+        $command->undo();
     }
 
     public function testMultipleCommandsAddMultipleIngredients(): void
     {
-        $this->maker->addCommand(new AddCheeseCommand($this->pizza));
-        $this->maker->addCommand(new AddBaconCommand($this->pizza));
+        $pizza = $this->createMock(PizzaInterface::class);
+        $expected = ['Сир', 'Бекон'];
+        $pizza->expects($this->exactly(2))->method('addIngredient')
+            ->willReturnCallback(function (string $ingredient) use (&$expected) {
+                $this->assertSame(array_shift($expected), $ingredient);
+            });
 
-        $ingredients = $this->pizza->getIngredients();
-        $this->assertContains('Сир', $ingredients);
-        $this->assertContains('Бекон', $ingredients);
+        $maker = new PizzaMaker();
+        $maker->addCommand(new AddCheeseCommand($pizza));
+        $maker->addCommand(new AddBaconCommand($pizza));
     }
 
     public function testUndoRemovesLastIngredient(): void
     {
-        $this->maker->addCommand(new AddCheeseCommand($this->pizza));
-        $this->maker->addCommand(new AddBaconCommand($this->pizza));
+        $pizza = $this->createMock(PizzaInterface::class);
+        $pizza->expects($this->exactly(2))->method('addIngredient');
+        $pizza->expects($this->once())->method('removeIngredient')->with('Бекон');
 
-        $this->maker->undo();
-
-        $ingredients = $this->pizza->getIngredients();
-        $this->assertContains('Сир', $ingredients);
-        $this->assertNotContains('Бекон', $ingredients);
+        $maker = new PizzaMaker();
+        $maker->addCommand(new AddCheeseCommand($pizza));
+        $maker->addCommand(new AddBaconCommand($pizza));
+        $maker->undo();
     }
 
     public function testUndoOnEmptyHistoryDoesNothing(): void
     {
-        $this->maker->undo();
+        $pizza = $this->createMock(PizzaInterface::class);
+        $pizza->expects($this->never())->method('removeIngredient');
 
-        $this->assertEmpty($this->pizza->getIngredients());
+        $maker = new PizzaMaker();
+        $maker->undo();
     }
 }
