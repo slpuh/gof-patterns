@@ -2,14 +2,15 @@
 
 namespace App\Patterns\Behavioral\Command;
 
-class Pizza
+class Pizza implements PizzaInterface
 {
     private array $ingredients = [];
 
     public function addIngredient(string $ingredient): void
-{
-    $this->ingredients[] = $ingredient;
-}
+    {
+        $this->ingredients[] = $ingredient;
+    }
+
     public function removeIngredient(string $ingredient): void
     {
         $key = array_search($ingredient, $this->ingredients);
@@ -24,5 +25,6 @@ class Pizza
         return $this->ingredients;
     }
 }
+
 
 

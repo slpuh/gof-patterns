@@ -5,7 +5,7 @@ namespace App\Patterns\Behavioral\Command;
 readonly class AddSeafoodCommand implements Command
 {
     public function __construct(
-        private Pizza $pizza
+        private PizzaInterface $pizza
     ) {}
 
     public function execute(): void
@@ -18,3 +18,4 @@ readonly class AddSeafoodCommand implements Command
         $this->pizza->removeIngredient('Морепродукти');
     }
 }
+
