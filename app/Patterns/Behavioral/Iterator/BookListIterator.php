@@ -27,7 +27,6 @@ abstract class BookListIterator implements Iterator
 
     public function current(): Book
     {
-        $this->sort();
         return $this->sorted[$this->position];
     }
     public function key(): int
@@ -45,7 +44,7 @@ abstract class BookListIterator implements Iterator
     }
     public function valid(): bool
     {
-        return isset($this->sorted[$this->position]);
+        return array_key_exists($this->position, $this->sorted);
     }
 }
 
