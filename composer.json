@@ -13,7 +13,9 @@
         "ext-pdo": "*",
         "nikic/fast-route": "^1.3",
         "monolog/monolog": "^3.10",
-      "ext-soap": "*"
+      "ext-soap": "*",
+        "fakerphp/faker": "^1.24",
+      "ext-mbstring": "*"
     },
     "autoload": {
         "psr-4": {
