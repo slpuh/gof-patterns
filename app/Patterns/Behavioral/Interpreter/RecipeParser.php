@@ -4,6 +4,5 @@ namespace App\Patterns\Behavioral\Interpreter;
 
 interface RecipeParser
 {
-    /** @return Expression[] */
-    public function parse(string $recipe): array;
+    public function parse(string $recipe): Expression;
 }

@@ -25,54 +25,76 @@ class InterpreterTest extends TestCase
 
     public function testParsesRecipeStringIntoIngredients(): void
     {
-        $expressions = $this->parser->parse("Сир, Бекон, Гриби");
-
-        foreach ($expressions as $expression) {
-            $expression->interpret($this->context);
-        }
+        $recipe = $this->parser->parse("Моцарела, Бекон, Гриби");
+        $recipe->interpret($this->context);
 
         $ingredients = $this->pizza->getIngredients();
-        $this->assertContains('Сир', $ingredients);
+        $this->assertContains('Моцарела', $ingredients);
         $this->assertContains('Бекон', $ingredients);
         $this->assertContains('Гриби', $ingredients);
     }
 
     public function testParsedCommandsCanBeUndone(): void
     {
-        $expressions = $this->parser->parse("Сир, Бекон");
-
-        foreach ($expressions as $expression) {
-            $expression->interpret($this->context);
-        }
+        $recipe = $this->parser->parse("Моцарела, Бекон");
+        $recipe->interpret($this->context);
 
         $this->maker->undo();
 
         $ingredients = $this->pizza->getIngredients();
-        $this->assertContains('Сир', $ingredients);
+        $this->assertContains('Моцарела', $ingredients);
         $this->assertNotContains('Бекон', $ingredients);
     }
 
-    public function testEmptyRecipeProducesNoIngredients(): void
+    public function testEmptyRecipeThrowsException(): void
     {
-        $expressions = $this->parser->parse("");
-
-        foreach ($expressions as $expression) {
-            $expression->interpret($this->context);
-        }
-
-        $this->assertEmpty($this->pizza->getIngredients());
+        $this->expectException(\InvalidArgumentException::class);
+        $this->parser->parse("");
     }
 
     public function testTrimsWhitespaceAroundIngredients(): void
     {
-        $expressions = $this->parser->parse("  Сир  ,  Бекон  ");
-
-        foreach ($expressions as $expression) {
-            $expression->interpret($this->context);
-        }
+        $recipe = $this->parser->parse("  Моцарела  ,  Бекон  ");
+        $recipe->interpret($this->context);
 
         $ingredients = $this->pizza->getIngredients();
-        $this->assertContains('Сир', $ingredients);
+        $this->assertContains('Моцарела', $ingredients);
         $this->assertContains('Бекон', $ingredients);
+    }
+
+    public function testInvalidIngredientThrowsException(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->parser->parse("Моцарела, 123, Бекон");
+    }
+
+    public function testDuplicateIngredientThrowsException(): void
+    {
+        $this->expectException(\RuntimeException::class);
+        $recipe = $this->parser->parse("Моцарела, Бекон, Моцарела");
+        $recipe->interpret($this->context);
+    }
+
+    public function testUnknownIngredientThrowsException(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->parser->parse("Моцарела, Шоколад");
+    }
+
+    public function testDoubleSauceThrowsException(): void
+    {
+        $this->expectException(\RuntimeException::class);
+        $recipe = $this->parser->parse("Томатний соус, Вершковий соус");
+        $recipe->interpret($this->context);
+    }
+
+    public function testSauceIsRecognizedAndTracked(): void
+    {
+        $recipe = $this->parser->parse("Томатний соус, Моцарела");
+        $recipe->interpret($this->context);
+
+        $this->assertTrue($this->context->hasSauce());
+        $this->assertContains('Томатний соус', $this->pizza->getIngredients());
+        $this->assertContains('Моцарела', $this->pizza->getIngredients());
     }
 }

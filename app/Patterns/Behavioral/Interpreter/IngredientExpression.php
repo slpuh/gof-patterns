@@ -10,8 +10,13 @@ readonly class IngredientExpression implements Expression
 
     public function interpret(RecipeContext $context): void
     {
+        if ($context->hasIngredient($this->ingredient)) {
+            throw new \RuntimeException("Інгредієнт {$this->ingredient} вже доданий");
+        }
+
         $context->maker->addCommand(
             new AddCustomIngredientCommand($context->pizza, $this->ingredient)
         );
+        $context->addIngredient($this->ingredient);
     }
 }
