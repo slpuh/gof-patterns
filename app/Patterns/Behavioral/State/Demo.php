@@ -20,13 +20,13 @@ class Demo
             $output[] = "\nСпроба випікати в холодній печі: " . $e->getMessage();
         }
 
-        $oven->ready();
+        $oven->heatUp();
         $output[] = "\nПіч прогріта — стан: ReadyOvenState";
 
         $output[] = $oven->bake();
 
-        $oven->overheating();
-        $output[] = "\nПіч перегрілася — стан: OverheatingOvenState";
+        $oven->overheat();
+        $output[] = "\nПіч перегрілася — стан: OverheatedOvenState";
 
         try {
             $oven->bake();
@@ -34,7 +34,7 @@ class Demo
             $output[] = "\nСпроба випікати в перегрітій печі: " . $e->getMessage();
         }
 
-        $oven->ready();
+        $oven->heatUp();
         $output[] = "\nПіч знову готова — стан: ReadyOvenState";
         $output[] = $oven->bake();
 

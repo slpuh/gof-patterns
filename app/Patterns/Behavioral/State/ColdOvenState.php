@@ -2,24 +2,19 @@
 
 namespace App\Patterns\Behavioral\State;
 
-class ColdOvenState implements OvenStateInterface
+class ColdOvenState extends AbstractOvenState
 {
-
-    public function cold(Oven $oven): void
+    public function heatUp(Oven $oven): void
     {
+        $oven->setState(OvenStateFactory::get(ReadyOvenState::class));
     }
 
-    public function ready(Oven $oven): void
-    {
-        $oven->setState(new ReadyOvenState());
-    }
-
-    public function overheating(Oven $oven): void
+    public function overheat(Oven $oven): void
     {
         throw new InvalidOvenStateException('Піч холодна — неможливо перегріти');
     }
 
-    public function bake(): string
+    public function bake(Oven $oven): string
     {
         throw new InvalidOvenStateException('Піч холодна — спочатку прогрійте');
     }

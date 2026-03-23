@@ -3,10 +3,11 @@
 namespace App\Patterns\Behavioral\State;
 
 interface OvenStateInterface
+
 {
-    public function cold(Oven $oven): void;
-    public function ready(Oven $oven): void;
-    public function overheating(Oven $oven): void;
+    public function coolDown(Oven $oven): void;
+    public function heatUp(Oven $oven): void;
+    public function overheat(Oven $oven): void;
     /** @throws InvalidOvenStateException */
-    public function bake(): string;
+    public function bake(Oven $oven): string;
 }

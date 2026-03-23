@@ -8,7 +8,7 @@ class Oven
 
     public function __construct()
     {
-        $this->state = new ColdOvenState();
+        $this->state = OvenStateFactory::get(ColdOvenState::class);
     }
 
     public function setState(OvenStateInterface $state): void
@@ -17,27 +17,27 @@ class Oven
     }
 
     /** @throws InvalidOvenStateException */
-    public function cold(): void
+    public function coolDown(): void
     {
-        $this->state->cold($this);
+        $this->state->coolDown($this);
     }
 
     /** @throws InvalidOvenStateException */
-    public function ready(): void
+    public function heatUp(): void
     {
-        $this->state->ready($this);
+        $this->state->heatUp($this);
     }
 
     /** @throws InvalidOvenStateException */
-    public function overheating(): void
+    public function overheat(): void
     {
-        $this->state->overheating($this);
+        $this->state->overheat($this);
     }
 
     /** @throws InvalidOvenStateException */
     public function bake(): string
     {
-        return $this->state->bake();
+        return $this->state->bake($this);
     }
 }
 

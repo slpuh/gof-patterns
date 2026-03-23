@@ -23,33 +23,33 @@ class StateTest extends TestCase
 
     public function testColdToReadyAllowsBake(): void
     {
-        $this->oven->ready();
+        $this->oven->heatUp();
         self::assertEquals('Піца готується.', $this->oven->bake());
     }
 
-    public function testReadyToOverheatingForbidsBake(): void
+    public function testReadyToOverheatedForbidsBake(): void
     {
-        $this->oven->ready();
-        $this->oven->overheating();
+        $this->oven->heatUp();
+        $this->oven->overheat();
 
         $this->expectException(InvalidOvenStateException::class);
         $this->oven->bake();
     }
 
-    public function testOverheatingToColdForbidsBake(): void
+    public function testOverheatedToColdForbidsBake(): void
     {
-        $this->oven->ready();
-        $this->oven->overheating();
-        $this->oven->cold();
+        $this->oven->heatUp();
+        $this->oven->overheat();
+        $this->oven->coolDown();
 
         $this->expectException(InvalidOvenStateException::class);
         $this->oven->bake();
     }
 
-    public function testColdOverheatingThrowsException(): void
+    public function testColdOverheatThrowsException(): void
     {
         $this->expectException(InvalidOvenStateException::class);
-        $this->oven->overheating();
+        $this->oven->overheat();
     }
 }
 
