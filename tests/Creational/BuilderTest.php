@@ -2,89 +2,86 @@
 
 namespace Tests\Creational;
 
+use App\Patterns\Creational\Builder\Pizza;
 use App\Patterns\Creational\Builder\PizzaBuilder;
+use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 
 class BuilderTest extends TestCase
 {
-    private PizzaBuilder $builder;
-
-    protected function setUp(): void
+    public function testBuildPizzaWithAllFields(): void
     {
-        $this->builder = new PizzaBuilder();
+        $pizza = Pizza::builder()
+            ->makeBase('Тонке', 'Маленька')
+            ->addSauce('Томатний')
+            ->addToppings(['Сир', 'Бекон'])
+            ->build();
+
+        $this->assertStringContainsString('Маленька', (string) $pizza);
+        $this->assertStringContainsString('Тонке', (string) $pizza);
+        $this->assertStringContainsString('Томатний', (string) $pizza);
+        $this->assertStringContainsString('Сир', (string) $pizza);
+        $this->assertStringContainsString('Бекон', (string) $pizza);
     }
 
-    public function testSetSize(): void
+    public function testBuilderReturnsFluentInterface(): void
     {
-        $pizza = $this->builder->setSize('Велика')->getPizza();
-        $this->assertSame('Велика', $pizza->getSize());
+        $builder = Pizza::builder();
+
+        $this->assertSame($builder, $builder->makeBase('Тонке', 'Маленька'));
+        $this->assertSame($builder, $builder->addSauce('Томатний'));
+        $this->assertSame($builder, $builder->addToppings(['Сир']));
     }
 
-    public function testSetDough(): void
+    public function testBuildFailsWithoutBase(): void
     {
-        $pizza = $this->builder->setDough('Тонке')->getPizza();
-        $this->assertSame('Тонке', $pizza->getDough());
+        $this->expectException(InvalidArgumentException::class);
+
+        Pizza::builder()
+            ->addSauce('Томатний')
+            ->addToppings(['Сир'])
+            ->build();
     }
 
-    public function testSetSauce(): void
+    public function testBuildFailsWithInvalidSize(): void
     {
-        $pizza = $this->builder->setSauce('Томатний')->getPizza();
-        $this->assertSame('Томатний', $pizza->getSauce());
+        $this->expectException(InvalidArgumentException::class);
+
+        Pizza::builder()
+            ->makeBase('Тонке', 'Гігантська')
+            ->addSauce('Томатний')
+            ->addToppings(['Сир'])
+            ->build();
     }
 
-    public function testAddTopping(): void
+    public function testBuildFailsWithoutSauce(): void
     {
-        $pizza = $this->builder
-            ->addTopping('Сир')
-            ->addTopping('Бекон')
-            ->getPizza();
+        $this->expectException(InvalidArgumentException::class);
 
-        $this->assertSame(['Сир', 'Бекон'], $pizza->getToppings());
+        Pizza::builder()
+            ->makeBase('Тонке', 'Маленька')
+            ->addToppings(['Сир'])
+            ->build();
     }
 
-    public function testFluentInterface(): void
+    public function testBuildFailsWithoutToppings(): void
     {
-        $pizza = $this->builder
-            ->setSize('Велика')
-            ->setDough('Тонке')
-            ->setSauce('Томатний')
-            ->addTopping('Сир')
-            ->addTopping('Гриби')
-            ->addTopping('Морепродукти')
-            ->getPizza();
+        $this->expectException(InvalidArgumentException::class);
 
-        $this->assertSame('Велика', $pizza->getSize());
-        $this->assertSame('Тонке', $pizza->getDough());
-        $this->assertSame('Томатний', $pizza->getSauce());
-        $this->assertSame(['Сир', 'Гриби', 'Морепродукти'], $pizza->getToppings());
+        Pizza::builder()
+            ->makeBase('Тонке', 'Маленька')
+            ->addSauce('Томатний')
+            ->build();
     }
 
-    public function testBuilderResetsAfterGetPizza(): void
+    public function testBuildFailsWithEmptyToppings(): void
     {
-        $this->builder
-            ->setSize('Велика')
-            ->setDough('Тонке')
-            ->addTopping('Сир')
-            ->getPizza();
+        $this->expectException(InvalidArgumentException::class);
 
-        $pizza2 = $this->builder->getPizza();
-
-        $this->assertSame('', $pizza2->getSize());
-        $this->assertSame('', $pizza2->getDough());
-        $this->assertSame([], $pizza2->getToppings());
-    }
-
-    public function testPizzaToString(): void
-    {
-        $pizza = $this->builder
-            ->setSize('Середня')
-            ->setDough('Товсте')
-            ->setSauce('Барбекю')
-            ->addTopping('Ананас')
-            ->addTopping('Бекон')
-            ->getPizza();
-
-        $expected = 'Size: Середня | Dough: Товсте | Sauce: Барбекю | Toppings: Ананас, Бекон';
-        $this->assertSame($expected, (string) $pizza);
+        Pizza::builder()
+            ->makeBase('Тонке', 'Маленька')
+            ->addSauce('Томатний')
+            ->addToppings([])
+            ->build();
     }
 }

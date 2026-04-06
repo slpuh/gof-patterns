@@ -2,68 +2,40 @@
 
 namespace App\Patterns\Creational\Builder;
 
-class Pizza
+final class Pizza
 {
-    private string $dough = '';
-    private string $sauce = '';
-    private string $size = '';
-    private array $toppings = [];
+    public const AVAILABLE_SIZES = ['Маленька', 'Середня', 'Велика'];
 
-    public function setDough(string $dough): void
-    {
-        $this->dough = $dough;
-    }
+    public function __construct(
+        private readonly string $dough,
+        private readonly string $size,
+        private readonly string $sauce,
+        private readonly array $toppings
+    ) {}
 
-    public function setSauce(string $sauce): void
+    public static function builder(): PizzaBuilder
     {
-        $this->sauce = $sauce;
-    }
-
-    public function setSize(string $size): void
-    {
-        $this->size = $size;
-    }
-
-    public function addTopping(string $topping): void
-    {
-        $this->toppings[] = $topping;
-    }
-
-    public function getDough(): string
-    {
-        return $this->dough;
-    }
-
-    public function getSauce(): string
-    {
-        return $this->sauce;
-    }
-
-    public function getSize(): string
-    {
-        return $this->size;
-    }
-
-    public function getToppings(): array
-    {
-        return $this->toppings;
+        return new PizzaBuilder();
     }
 
     public function __toString(): string
     {
         $parts = [];
 
-        if ($this->getSize()) {
-            $parts[] = "Size: {$this->getSize()}";
+        if ($this->size) {
+            $parts[] = "Size: {$this->size}";
         }
-        if ($this->getDough()) {
-            $parts[] = "Dough: {$this->getDough()}";
+
+        if ($this->dough) {
+            $parts[] = "Dough: {$this->dough}";
         }
-        if ($this->getSauce()) {
-            $parts[] = "Sauce: {$this->getSauce()}";
+
+        if ($this->sauce) {
+            $parts[] = "Sauce: {$this->sauce}";
         }
-        if ($this->getToppings()) {
-            $parts[] = "Toppings: " . implode(', ', $this->getToppings());
+
+        if ($this->toppings) {
+            $parts[] = "Toppings: " . implode(', ', $this->toppings);
         }
 
         return implode(' | ', $parts);

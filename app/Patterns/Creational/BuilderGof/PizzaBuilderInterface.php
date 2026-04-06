@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Patterns\Creational\Builder;
+namespace App\Patterns\Creational\BuilderGof;
 
 interface PizzaBuilderInterface
 {

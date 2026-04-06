@@ -2,48 +2,58 @@
 
 namespace App\Patterns\Creational\Builder;
 
-class PizzaBuilder implements PizzaBuilderInterface
+use InvalidArgumentException;
+
+class PizzaBuilder
 {
-    private Pizza $pizza;
+    private ?string $dough = null;
+    private ?string $sauce = null;
+    private ?string $size = null;
+    private ?array $toppings = null;
 
-    public function __construct()
+    public function makeBase(string $dough, string $size): self
     {
-        $this->reset();
-    }
-
-    private function reset(): void
-    {
-        $this->pizza = new Pizza();
-    }
-
-    public function setDough(string $dough): PizzaBuilderInterface
-    {
-        $this->pizza->setDough($dough);
+        $this->dough = $dough;
+        $this->size = $size;
         return $this;
     }
 
-    public function setSauce(string $sauce): PizzaBuilderInterface
+    public function addSauce(string $sauce): self
     {
-        $this->pizza->setSauce($sauce);
+        $this->sauce = $sauce;
         return $this;
     }
 
-    public function setSize(string $size): PizzaBuilderInterface
+    public function addToppings(array $toppings): self
     {
-        $this->pizza->setSize($size);
+        $this->toppings = $toppings;
         return $this;
     }
 
-    public function addTopping(string $topping): PizzaBuilderInterface
-    {
-        $this->pizza->addTopping($topping);
-        return $this;
-    }
 
-    public function getPizza(): Pizza
+    public function build(): Pizza
     {
-        $pizza = $this->pizza;
-        $this->reset();
-        return $pizza;
+        if (!$this->dough || !$this->size) {
+            throw new InvalidArgumentException("Dough and size are required.");
+        }
+
+        if (!in_array($this->size, Pizza::AVAILABLE_SIZES, true)) {
+            throw new InvalidArgumentException("Invalid size.");
+        }
+
+        if (!$this->sauce) {
+            throw new InvalidArgumentException("Sauce supply is required.");
+        }
+
+        if (empty($this->toppings)) {
+            throw new InvalidArgumentException("You need to add at least one topping.");
+        }
+
+        return new Pizza(
+            $this->dough,
+            $this->size,
+            $this->sauce,
+            $this->toppings
+        );
     }
 }

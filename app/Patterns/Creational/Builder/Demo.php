@@ -10,44 +10,25 @@ class Demo
 
         $output[] = "=== Builder Pattern Demo ===\n";
 
-        $builder = new PizzaBuilder();
-
         $output[] = "Піца з сиром та беконом\n";
 
-        $pizza1 = $builder
-            ->setSize('Велика')
-            ->setDough('Тонке')
-            ->setSauce('Томатний')
-            ->addTopping('Сир')
-            ->addTopping('Бекон')
-            ->getPizza();
+        $pizza = Pizza::builder()
+            ->makeBase('Тонке', 'Маленька')
+            ->addSauce('Томатний')
+            ->addToppings(['Сир', 'Ананас', 'Бекон'])
+            ->build();
 
-        $output[] = "Піца 1: {$pizza1}\n";
+        $output[] = "Піца 1: {$pizza}\n";
+
         $output[] = "Гавайська піца з ананасом\n";
 
-        $pizza2 = $builder
-            ->setSize('Середня')
-            ->setDough('Товсте')
-            ->setSauce('Барбекю')
-            ->addTopping('Сир')
-            ->addTopping('Ананас')
-            ->addTopping('Бекон')
-            ->getPizza();
+        $hawaiian = Pizza::builder()
+            ->makeBase('Товсте', 'Середня')
+            ->addSauce('Барбекю')
+            ->addToppings(['Сир', 'Ананас', 'Шинка'])
+            ->build();
 
-        $output[] = "Піца 2: {$pizza2}\n";
-
-        $output[] = "Піца з морепродуктами\n";
-
-        $pizza3 = $builder
-            ->setSize('Маленька')
-            ->setDough('Традиційне')
-            ->setSauce('Вершковий')
-            ->addTopping('Сир')
-            ->addTopping('Морепродукти')
-            ->addTopping('Гриби')
-            ->getPizza();
-
-        $output[] = "Піца 3: {$pizza3}\n";
+        $output[] = "Піца 2: {$hawaiian}\n";
 
         return $output;
     }
