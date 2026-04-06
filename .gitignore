@@ -4,3 +4,4 @@ vendor/
 logs/*
 !logs/.gitkeep
 .phpunit.result.cache
+.DS_Store
